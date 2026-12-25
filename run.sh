@@ -8,7 +8,7 @@
 # unset. Verified: torch 2.10.0+rocm7.13.0a20260513, device name "Radeon 8060S Graphics".
 #
 #   ./run.sh
-#   PORT=8000 ./run.sh
+#   PORT=8080 ./run.sh
 #   CLEF_DEVICE=cpu ./run.sh
 #   ./run.sh --smoke
 #   ./run.sh --debug   # log request, rendered prompt, response and latency
@@ -19,7 +19,7 @@
 # defaults to https://download.pytorch.org/whl/cu128) and causal-conv1d built for the
 # detected compute capability (TORCH_CUDA_ARCH_LIST).
 #
-#   curl -s http://0.0.0.0:8000/v1/systemone \
+#   curl -s http://0.0.0.0:8080/v1/systemone \
 #     -H 'Content-Type: application/json' \
 #     -d '{"model":"clef-flash","state":"Checkout is failing for every customer.","questions":{"urgent":{"type":"noul","instructions":"Is this urgent?"}}}'
 
@@ -29,7 +29,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 MODEL_ID="${MODEL_ID:-Cloudflare/clef-flash}"
 MODEL_DIR="${MODEL_DIR:-$ROOT/models/clef-flash}"
 HOST="${HOST:-0.0.0.0}"
-PORT="${PORT:-8000}"
+PORT="${PORT:-8888}"
 CLEF_DEVICE="${CLEF_DEVICE:-auto}"
 PYTHON_VERSION="${PYTHON_VERSION:-3.12}"
 SMOKE=0
