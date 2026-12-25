@@ -1,5 +1,7 @@
 # clef-flash
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-lightgrey.svg)](https://github.com/the-shop/mitnc/blob/main/versions/MITNC-1.0/LICENSE)
+
 A local, self-contained server for [**Cloudflare/clef-flash**](https://huggingface.co/Cloudflare/clef-flash)
 — a 9B multimodal **decision** model in the [System One](https://huggingface.co/Cloudflare/clef-flash)
 family. You give it a `state` (the situation, as JSON or text) and a schema of typed
@@ -25,6 +27,7 @@ those logits into the Jev/SystemOne JSON envelope. That is why answers come back
 - [ROCm (Strix Halo / gfx1151)](#rocm-strix-halo--gfx1151)
 - [Troubleshooting](#troubleshooting)
 - [Files](#files)
+- [License](#license)
 
 ## Quick start
 
@@ -768,3 +771,15 @@ Verified on: torch `2.10.0+rocm7.13.0a20260513`, device `"Radeon 8060S Graphics"
 The model itself (`joint_schema_model.py`: `encode_record`, `JointSchemaHead`,
 `systemone`) ships with the [HF release](https://huggingface.co/Cloudflare/clef-flash)
 and is imported from `MODEL_DIR` at startup — this repo only serves it.
+
+## License
+
+This repo's own code and documentation are licensed under the
+[MIT + No Claude License (MITNC-1.0)](https://github.com/the-shop/mitnc/blob/main/versions/MITNC-1.0/LICENSE),
+Copyright (c) 2026 irr — see [`LICENSE`](LICENSE). MITNC-1.0 is source-available,
+not OSI open source.
+
+The downloaded model snapshot in `models/clef-flash/` (weights, tokenizer,
+`joint_schema_model.py`, and its own `LICENSE`) is a third-party release from
+[Cloudflare/clef-flash](https://huggingface.co/Cloudflare/clef-flash) and remains
+under the Apache-2.0 license.
